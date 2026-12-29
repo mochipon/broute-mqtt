@@ -140,7 +140,7 @@ Enhanced HAN」※2 対応のものは<br>コマンドの引数や使い方が�
 |BRoute:Id|-|配送電会社から提供される<br>Bルートの認証IDを指定します<br>通常は32文字の英数字です<br>設定すると単体モードで動作します|
 |BRoute:Pw|-|Bルートの認証パスワードを指定します<br>通常は12文字の英数字です|
 |BRoute:Meters|`[]`|複数モードで巡回するメーターの認証情報リストを指定します<br>`- Id: xxxx`<br>`  Pw: yyyy`<br>の配列で記述します<br>`BRoute:Id`/`Pw` が設定されている場合は無視されます(単体モード優先)|
-|BRoute:SerialPort|`/dev/ttyUSB0`|HAOSで識別される<br>Wi-SUN USBスティックのシリアルポートを指定します|
+|BRoute:SerialPort|`/dev/ttyUSB0`|HAOSで識別される<br>Wi-SUN USBスティックのシリアルポートを指定します<br>ser2net等のブリッジがLANに公開するシリアルポートを使用する場合は、`socket://host:port`または`tcp://host:port`を指定します<br>※TCP接続では、本アドオンからボーレートを設定できません。ブリッジ側で`115200`に設定してください<br>※TCP接続の通信は暗号化されません。Bルートの認証ID/パスワードも平文でLANに流れます<br>※TCP接続が切断されても自動では再接続しません。アドオンを再起動してください|
 |BRoute:UseBP35C0Commands |`false`|使用するコマンド体系を切り替えます。SKSTACK-IP(Single-hop Edition)(RL7023 Stick-D/IPS,ROHM BP35A1等)の場合、`False`<br>RL7023 Stick-D/DSS,RS-WSUHA-P、ROHM BP35C2等の場合、`true`(**実験的**)<br>※BP35C2(RS-WSUHA-P等)は事前に`WOPT 01`の設定が必要です。[前提条件](#前提条件)を参照してください|
 |BRoute:ForcePANScan|`false`|PANスキャンを起動時に強制する場合、`true`を指定します<br>`false`の場合、過去の接続時のPANを参照する為、再起動時等で再接続が早くなります|
 |BRoute:PanDescSavePath|`/data/EPANDESC.json`|PANの情報を保存する先を指定します|
